@@ -1,16 +1,16 @@
 const fs=require('fs'),assert=require('assert');
 const ChEngine=require('../ch_engine.js');
 const src=fs.readFileSync(__dirname+'/ch_shell.js','utf8');
-const today='2026-11-30';let LS={},Q=[],POST=[],RPC=[];
+const today='2026-11-30';let LS={},Q=[],POST=[],RPC=[],LN=[];
 const mk=(over)=>{
-  LS={};Q=[];POST=[];RPC=[];
+  LS={};Q=[];POST=[];RPC=[];LN=[];
   const env=Object.assign({uid:'U1',ChEngine,ymdL:d=>d?(d instanceof Date?d.toISOString().slice(0,10):d):today,PID:()=>'U1',
     chUJ:(n,d)=>{const v=LS['evolute.u.U1.'+n];return v==null?d:JSON.parse(v)},evHistRead:()=>[],
-    communities:[{id:'c1',members:[{uid:'U1'}],challenges:[{id:'h1-cfg',start:'2026-11-28',end:'2026-12-05'}]}],cmOpen:'c1',isMem:()=>true,CM_CLOUD:()=>({}),
-    cmRpc:async(n,a)=>{RPC.push([n,a]);if(over&&over.rpcErr)throw over.rpcErr;return over&&over.data||{cfgs:{},scores:[]}},
-    window:{addEventListener(){}},document:{addEventListener(){},hidden:true},qAdd:o=>Q.push(o),post:(f,m)=>POST.push(m),frames:{cpage:{}},saveCom(){},pushCm(){}},{});
+    communities:(over&&over.comm)||[{id:'c1',members:[{uid:'U1'}],challenges:[{id:'h1-cfg',start:'2026-11-28',end:'2026-12-05'}]}],cmOpen:'c1',isMem:()=>true,CM_CLOUD:()=>({}),
+    cmRpc:async(n,a)=>{RPC.push([n,a]);if(over&&over.rpcErr)throw over.rpcErr;if(n==='ev_cm_ch_props')return over&&over.props||[];return over&&over.data||{cfgs:{},scores:[]}},
+    window:{addEventListener(){}},document:{addEventListener(){},hidden:true},cmNotifOn:()=>true,cmNotifs:[],cmSeenRead:()=>[],evSysNotify(){},cmLocalNotif:n=>LN.push(n),qAdd:o=>Q.push(o),post:(f,m)=>POST.push(m),frames:{cpage:{}},saveCom(){},pushCm(){}},{});
   const localStorage={getItem:k=>LS[k]==null?null:LS[k],setItem:(k,v)=>{LS[k]=String(v)}};
-  const f=new Function(...Object.keys(env),'localStorage',src+';return{CHX,chxView,chxLoad,chxRegister,chxLeave,chxOutR,chxPropose,chxProp}');
+  const f=new Function(...Object.keys(env),'localStorage',src+';return{CHX,chxView,chxLoad,chxRegister,chxLeave,chxOutR,chxPropose,chxProp,chxPropPoll}');
   return f(...Object.values(env),localStorage)};
 (async()=>{
  let s=mk({data:{cfgs:{'h1-cfg':{v:1,m:'cardio.min',modo:'soma',vence:{t:'maior'}}},scores:[{ch:'h1-cfg',u:'U2',day:'2026-11-29',v:40,ts:1}]}});
@@ -68,5 +68,11 @@ const mk=(over)=>{
  assert(cm.challenges.find(x=>x.id==='p4-cfg').start==='2026-11-30','início antigo vira hoje');
  // regra inválida não publica
  s.chxPropose(cm,{...chp,id:'p5-cfg'},{v:1,m:'carga.max',modo:'max'});const nn=cm.challenges.length;s.chxProp(cm,{ch:'p5-cfg',act:'accept'},true);assert(cm.challenges.length===nn,'regra inválida não publica');
- console.log('shell: tudo OK');
+ // aviso ao administrador
+ const PR=[{ch:'p1-cfg',by:'U2',data:{name:'Corrida da turma'},cfg:{},status:'pendente',ts:5},{ch:'p0-cfg',by:'U1',data:{name:'minha'},status:'pendente'},{ch:'p9-cfg',by:'U2',data:{name:'velha'},status:'aceito'}];
+ s=mk({props:PR});await s.chxPropPoll(true);assert(LN.length===0,'membro comum não recebe aviso');
+ s=mk({props:PR,comm:[{id:'c1',name:'Time',members:[{uid:'U1',role:'admin'},{uid:'U2',name:'Bia'}],challenges:[]}]});await s.chxPropPoll(true);
+ assert(LN.length===1&&LN[0].id==='chprop|c1|p1-cfg'&&LN[0].kind==='proposta'&&LN[0].actor==='Bia'&&LN[0].text==='Corrida da turma','admin recebe só a proposta pendente dos outros');
+ s=mk({rpcErr:{code:'PGRST202',message:'Could not find the function'},comm:[{id:'c1',name:'T',members:[{uid:'U1',role:'admin'}],challenges:[]}]});await s.chxPropPoll(true);assert(s.CHX.propsOff===true&&LN.length===0,'sem SQL 46: sem aviso e sem erro');
+ console.log('shell: tudo OK');process.exit(0);
 })().catch(e=>{console.error('FALHA',e.message);process.exit(1)});

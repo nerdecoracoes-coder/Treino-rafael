@@ -132,3 +132,16 @@ function celSoon(){clearTimeout(celSoon.t);celSoon.t=setTimeout(celCheck,1500)}
 window.addEventListener("storage",e=>{if(e.key&&/\.(saude|saude_goals|saude_extra|plano|workoutHistory|runs|imp)$/.test(e.key))celSoon()});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)celSoon()});
 setTimeout(celCheck,6000);setInterval(celCheck,30000);window.evCel=celSoon;
+
+/* ---- Aviso ao administrador: proposta de desafio nova entra no sino de notificações (sem mexer no servidor) ---- */
+let chxPollT=0;
+async function chxPropPoll(force){
+  try{if(!uid||CHX.propsOff||!CM_CLOUD()||!cmNotifOn())return;const now=Date.now();if(!force&&now-chxPollT<120000)return;chxPollT=now;
+    for(const c of communities){if(!c||!isMem(c)||c._pending)continue;const mm=(c.members||[]).find(m=>m.uid===PID());if(!mm||mm.role!=="admin")continue;
+      let L;try{L=await cmRpc("ev_cm_ch_props",{p_id:c.id})}catch(e){if(/PGRST202|Could not find the function|schema cache/i.test(String(e&&(e.code||e.message)||"")))CHX.propsOff=true;continue}
+      if(!Array.isArray(L))continue;CHX.propsOff=false;CHX.props[c.id]=L;
+      L.filter(p=>p&&p.status==="pendente"&&p.by!==PID()).forEach(p=>{
+        const who=(c.members||[]).find(m=>m.uid===p.by),id="chprop|"+c.id+"|"+p.ch,had=cmNotifs.some(x=>x.id===id)||cmSeenRead().includes(id);
+        cmLocalNotif({id,kind:"proposta",community:c.id,communityName:c.name,actor:(who&&who.name)||"Alguém",actorPk:p.by,text:String((p.data&&p.data.name)||"").slice(0,60),ts:p.ts||Date.now()});
+        if(!had){try{if(document.hidden)evSysNotify("Proposta de desafio",((who&&who.name)||"Alguém")+" · "+c.name,id)}catch(e){}}})}
+  }catch(e){console.warn("Propostas: verificação falhou",e)}}
