@@ -12,8 +12,8 @@ jobs:
       - name: Consultar o banco
         run: |
           set -e
-          URL="https://nzkjpeggckvjhfsyluar.supabase.co/rest/v1/evolute_sync_data?select=*&limit=1"
-          KEY="sb_publishable_lpEVZFxgVnTe4-ME8pWkhA__4Uza1RS"
+          URL="https://ysfihsnogkpsgmgchxza.supabase.co/rest/v1/evolute_sync_data?select=*&limit=1"
+          KEY="sb_publishable_66nO5tuBT15caG4ibm-jjw_kQ4gTs3n"
           for i in 1 2 3; do
             code=$(curl -s -o /tmp/r.txt -w "%{http_code}" "$URL" -H "apikey: $KEY" -H "Authorization: Bearer $KEY" || echo 000)
             echo "tentativa $i: HTTP $code"
