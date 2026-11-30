@@ -1,0 +1,12 @@
+const fs=require('fs');const t=fs.readFileSync('/home/claude/treino-rafael/index.html','utf8');
+const i=t.indexOf('let cmSlim=false;'),j=t.indexOf("window.evCmSlimTest");const src=t.slice(i,j);
+const big='data:image/jpeg;base64,'+'A'.repeat(300000);
+const mk=(limit)=>{const store={};const ls={setItem(k,v){if(v.length>limit)throw new Error('quota');store[k]=v},removeItem(k){delete store[k]},getItem:k=>store[k]};
+ const communities=[{id:'a',name:'Família',version:5,photo:big,members:[{uid:'u',photo:big,name:'Eu'}],posts:Array.from({length:40},(_,n)=>({id:'p'+n,photo:big,msgs:[],text:'t'})),checkins:[],challenges:[]},{id:'b',name:'Outra',version:9,members:[{uid:'u'}],posts:[],checkins:[],challenges:[]}];
+ const f=new Function('localStorage','communities','cmKey',src+';return{cmCacheSave,get slim(){return cmSlim}}');return{ls,store,communities,api:f(ls,communities,n=>'k.'+n)}};
+let r=mk(1e9);r.api.cmCacheSave();let l=JSON.parse(r.store['k.cache3']).list;console.assert(l.length===2&&l[0].version===5&&!r.api.slim,'cheio quando cabe');
+r=mk(200000);r.api.cmCacheSave();l=JSON.parse(r.store['k.cache3']).list;
+console.assert(r.api.slim,'entra em modo enxuto');console.assert(l.length===2,'mantém as 2 comunidades');console.assert(l.every(c=>c.version===null),'sem versão (servidor manda tudo)');
+console.assert(l[0].posts.length===15&&l[0].posts.every(p=>p.photo===''),'posts enxutos sem foto');console.assert(l[0].photo===''&&l[0].members[0].photo==='','fotos pesadas fora');console.assert(l[1].name==='Outra','lista completa');
+r=mk(10);r.api.cmCacheSave();console.assert(!('k.cache3' in r.store),'sem espaço: remove cache sem erro');
+console.assert(JSON.stringify(r.communities).length>600000,'original intacto');console.log('cache: tudo OK');
