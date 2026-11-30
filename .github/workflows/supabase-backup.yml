@@ -1,9 +1,10 @@
-name: Supabase - backup semanal criptografado
+name: Supabase - backup semanal criptografado (DESLIGADO)
+# DESLIGADO em 30/11/2026: o Evolute mudou para o projeto novo do Supabase e o backup agora é feito
+# toda semana pelo repositório louvor-app (fluxo "Backup semanal", criptografado). Este fluxo só roda se alguém
+# o acionar à mão, e só funciona se o segredo SUPABASE_DB_URL apontar para o banco novo.
 # Exporta o banco inteiro, criptografa e guarda por 90 dias como arquivo da execução.
 # Precisa de 2 segredos no repositório: SUPABASE_DB_URL e BACKUP_PASSPHRASE.
 on:
-  schedule:
-    - cron: "43 6 * * 0"   # domingo, 06:43 UTC
   workflow_dispatch:
 permissions: {}
 jobs:
