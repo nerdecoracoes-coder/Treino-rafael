@@ -10,7 +10,7 @@ const mk=(over)=>{
     cmRpc:async(n,a)=>{RPC.push([n,a]);if(over&&over.rpcErr)throw over.rpcErr;return over&&over.data||{cfgs:{},scores:[]}},
     window:{addEventListener(){}},document:{addEventListener(){},hidden:true},qAdd:o=>Q.push(o),post:(f,m)=>POST.push(m),frames:{cpage:{}},saveCom(){},pushCm(){}},{});
   const localStorage={getItem:k=>LS[k]==null?null:LS[k],setItem:(k,v)=>{LS[k]=String(v)}};
-  const f=new Function(...Object.keys(env),'localStorage',src+';return{CHX,chxView,chxLoad,chxRegister,chxLeave,chxOutR}');
+  const f=new Function(...Object.keys(env),'localStorage',src+';return{CHX,chxView,chxLoad,chxRegister,chxLeave,chxOutR,chxPropose,chxProp}');
   return f(...Object.values(env),localStorage)};
 (async()=>{
  let s=mk({data:{cfgs:{'h1-cfg':{v:1,m:'cardio.min',modo:'soma',vence:{t:'maior'}}},scores:[{ch:'h1-cfg',u:'U2',day:'2026-11-29',v:40,ts:1}]}});
@@ -45,5 +45,28 @@ const mk=(over)=>{
  assert(s.chxView(comm).off===true);
  // erro de rede não marca off
  s=mk({rpcErr:{message:'Failed to fetch'}});await s.chxLoad();assert(s.CHX.off===false,'erro de rede não desliga');
+ // propostas
+ s=mk({data:{cfgs:{},scores:[]}});await s.chxLoad();
+ const cm={id:'c1',name:'T',members:[{uid:'U1'}],challenges:[]};
+ const chp={id:'p1-cfg',name:'Corrida',desc:'',days:7,start:'2026-11-30'},cf={v:1,m:'corrida.km',modo:'soma',vence:{t:'maior'}};
+ s.chxPropose(cm,chp,cf);
+ assert(Q.length===1&&Q[0].t==='chprop'&&Q[0].ch==='p1-cfg','proposta enfileirada');
+ assert(s.chxView(cm).props.length===1&&s.chxView(cm).props[0].status==='pendente','proposta aparece pendente');
+ // membro comum não aceita
+ s.chxProp(cm,{ch:'p1-cfg',act:'accept'},false);assert(Q.length===1&&!cm.challenges.length,'membro não aceita');
+ // admin aceita: publica desafio + cfg + decisão, na ordem
+ s.chxProp(cm,{ch:'p1-cfg',act:'accept'},true);
+ assert(cm.challenges.length===1&&cm.challenges[0].id==='p1-cfg'&&cm.challenges[0].end==='2026-12-06','desafio publicado com 7 dias');
+ assert(Q.slice(1).map(o=>o.t).join()==='challenge,chcfg,chdecide'&&Q[3].ok===true,'ordem challenge,chcfg,chdecide');
+ assert(s.CHX.data.c1.cfgs['p1-cfg'],'cfg local');
+ s.chxProp(cm,{ch:'p1-cfg',act:'accept'},true);assert(Q.length===4,'não aceita duas vezes');
+ // recusar e retirar
+ s.chxPropose(cm,{...chp,id:'p2-cfg'},cf);s.chxProp(cm,{ch:'p2-cfg',act:'reject'},true);assert(Q[Q.length-1].t==='chdecide'&&Q[Q.length-1].ok===false,'recusa');
+ s.chxPropose(cm,{...chp,id:'p3-cfg'},cf);s.chxProp(cm,{ch:'p3-cfg',act:'cancel'},false);assert(Q[Q.length-1].t==='chpropdel','retirar');
+ // início no passado vira hoje
+ s.chxPropose(cm,{...chp,id:'p4-cfg',start:'2026-11-01'},cf);s.chxProp(cm,{ch:'p4-cfg',act:'accept'},true);
+ assert(cm.challenges.find(x=>x.id==='p4-cfg').start==='2026-11-30','início antigo vira hoje');
+ // regra inválida não publica
+ s.chxPropose(cm,{...chp,id:'p5-cfg'},{v:1,m:'carga.max',modo:'max'});const nn=cm.challenges.length;s.chxProp(cm,{ch:'p5-cfg',act:'accept'},true);assert(cm.challenges.length===nn,'regra inválida não publica');
  console.log('shell: tudo OK');
 })().catch(e=>{console.error('FALHA',e.message);process.exit(1)});

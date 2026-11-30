@@ -32,10 +32,10 @@ function chFormNew(){var w=$("chF");if(!w)return;chRead();var cfg=CHF.cfg,m=ChEn
  '<span class="lbl2">Começa</span><div class="chips">'+chip("chs","0",CHF.start==="0","Hoje")+chip("chs","1",CHF.start==="1","Amanhã")+chip("chs","seg",CHF.start==="seg","Segunda-feira")+'</div>'+
  '<p class="hint">'+(+days>0?st.toLocaleDateString("pt-BR")+" a "+en.toLocaleDateString("pt-BR"):"Informe a duração.")+'</p>';
  h+='<div class="chprev"><small>Como o app vai entender</small><p id="chPv">'+chPrevHTML()+'</p></div>'+
- '<p class="hint">Todos os membros podem participar. Ninguém é marcado sozinho: cada pessoa registra o próprio resultado, e o botão só libera quando o app confere os dados dela.</p><p class="hint" id="chErr" style="color:var(--kt-ff8a6aff,#ff8a6a);min-height:18px"></p><button class="btn primary" id="chGo2">Criar desafio</button><button class="btn ghost" id="chX">Cancelar</button>';
+ (S.isAdmin?'':'<p class="hint"><b>Este desafio só é publicado se o administrador aceitar.</b></p>')+'<p class="hint">Todos os membros podem participar. Ninguém é marcado sozinho: cada pessoa registra o próprio resultado, e o botão só libera quando o app confere os dados dela.</p><p class="hint" id="chErr" style="color:var(--kt-ff8a6aff,#ff8a6a);min-height:18px"></p><button class="btn primary" id="chGo2">'+(S.isAdmin?"Criar desafio":"Enviar proposta ao administrador")+'</button><button class="btn ghost" id="chX">Cancelar</button>';
  w.innerHTML=h}
-function openChallenge(){CHF={step:"pick",days:"7",start:"0"};openSheet("Novo desafio",'<div id="chF"></div>');chForm()}
-document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;var a=t.closest("[data-chreg]");if(a){if(!a.disabled){a.disabled=true;send({type:"cm-ch-register",ch:a.dataset.chreg,day:a.dataset.day})}return}
+function openChallenge(){CHF={step:"pick",days:"7",start:"0"};openSheet(S.isAdmin?"Novo desafio":"Propor desafio",'<div id="chF"></div>');chForm()}
+document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;var pr=t.closest("[data-chpr]");if(pr){if(!pr.disabled){pr.disabled=true;send({type:"cm-ch-prop",ch:pr.dataset.ch,act:pr.dataset.chpr})}return}var a=t.closest("[data-chreg]");if(a){if(!a.disabled){a.disabled=true;send({type:"cm-ch-register",ch:a.dataset.chreg,day:a.dataset.day})}return}
  a=t.closest("[data-chleave]");if(a){send({type:"cm-ch-leave",ch:a.dataset.chleave,join:false});return}
  a=t.closest("[data-chjoin]");if(a){send({type:"cm-ch-leave",ch:a.dataset.chjoin,join:true});return}
  if(!CHF||!$("chF"))return;
