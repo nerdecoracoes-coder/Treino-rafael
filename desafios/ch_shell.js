@@ -141,7 +141,8 @@ async function chxPropPoll(force){
       let L;try{L=await cmRpc("ev_cm_ch_props",{p_id:c.id})}catch(e){if(/PGRST202|Could not find the function|schema cache/i.test(String(e&&(e.code||e.message)||"")))CHX.propsOff=true;continue}
       if(!Array.isArray(L))continue;CHX.propsOff=false;CHX.props[c.id]=L;
       L.filter(p=>p&&p.status==="pendente"&&p.by!==PID()).forEach(p=>{
-        const who=(c.members||[]).find(m=>m.uid===p.by),id="chprop|"+c.id+"|"+p.ch,had=cmNotifs.some(x=>x.id===id)||cmSeenRead().includes(id);
-        cmLocalNotif({id,kind:"proposta",community:c.id,communityName:c.name,actor:(who&&who.name)||"Alguém",actorPk:p.by,text:String((p.data&&p.data.name)||"").slice(0,60),ts:p.ts||Date.now()});
-        if(!had){try{if(document.hidden)evSysNotify("Proposta de desafio",((who&&who.name)||"Alguém")+" · "+c.name,id)}catch(e){}}})}
+        const who=(c.members||[]).find(m=>m.uid===p.by),id="chprop|"+c.id+"|"+p.ch,had=cmNotifs.some(x=>x.id===id||(x.kind==="proposta"&&x.community===c.id&&x.post===p.ch))||cmSeenRead().includes(id);
+        if(had)return;
+        cmLocalNotif({id,kind:"proposta",community:c.id,communityName:c.name,actor:(who&&who.name)||"Alguém",actorPk:p.by,post:p.ch,text:String((p.data&&p.data.name)||"").slice(0,60),ts:p.ts||Date.now()});
+        {try{if(document.hidden)evSysNotify("Proposta de desafio",((who&&who.name)||"Alguém")+" · "+c.name,id)}catch(e){}}})}
   }catch(e){console.warn("Propostas: verificação falhou",e)}}
