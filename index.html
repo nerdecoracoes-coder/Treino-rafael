@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta name="ev-build" content="dac96ee7ff2c"><script>(function(){try{var me=(document.querySelector("meta[name=ev-build]")||{}).content;if(!me||!/^https?:$/.test(location.protocol))return;var last=0,TAB={inicio:1,treinos:1,comunidades:1,profissionais:1,configuracoes:1};function idle(){var f=document.querySelector("iframe.page-frame.active");return !!f&&!!TAB[f.title]}function chk(){if(Date.now()-last<15000)return;last=Date.now();fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ev-build" content="([a-f0-9]+)"/);if(!m||m[1]===me)return;if(!idle()){last=0;return}var k="evBuildReload";try{if(sessionStorage.getItem(k)===m[1])return;sessionStorage.setItem(k,m[1])}catch(e){}location.reload()}).catch(function(){})}setTimeout(chk,2500);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})}catch(e){}})();</script><script>try{if(Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))document.documentElement.classList.add("ev-boot");setTimeout(function(){document.documentElement.classList.remove("ev-boot")},12000)}catch(e){}</script><style id="ev-boot-css">html.ev-boot #evolute-auth [data-auth-screen]{opacity:0!important;pointer-events:none!important}html.ev-boot #evolute-auth::after{content:"";position:fixed;left:50%;top:58%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:#ff7a2f;animation:evbootspin .8s linear infinite}@keyframes evbootspin{to{transform:rotate(360deg)}}/*EVPA*/button:not(:disabled):active,[role=button]:active,.opt:active,a[href]:active,.nav-item:active,summary:active{scale:.97;filter:brightness(.9)}button,[role=button],a[href],.nav-item,.opt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><meta charset="utf-8">
+<html lang="pt-BR"><head><meta name="ev-build" content="af51fcc8b9ad"><script>(function(){try{var me=(document.querySelector("meta[name=ev-build]")||{}).content;if(!me||!/^https?:$/.test(location.protocol))return;var last=0,TAB={inicio:1,treinos:1,comunidades:1,profissionais:1,configuracoes:1};function idle(){var f=document.querySelector("iframe.page-frame.active");return !!f&&!!TAB[f.title]}function chk(){if(Date.now()-last<15000)return;last=Date.now();fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ev-build" content="([a-f0-9]+)"/);if(!m||m[1]===me)return;if(!idle()){last=0;return}var k="evBuildReload";try{if(sessionStorage.getItem(k)===m[1])return;sessionStorage.setItem(k,m[1])}catch(e){}location.reload()}).catch(function(){})}setTimeout(chk,2500);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})}catch(e){}})();</script><script>try{if(Object.keys(localStorage).some(function(k){return /^sb-.*-auth-token$/.test(k)}))document.documentElement.classList.add("ev-boot");setTimeout(function(){document.documentElement.classList.remove("ev-boot")},12000)}catch(e){}</script><style id="ev-boot-css">html.ev-boot #evolute-auth [data-auth-screen]{opacity:0!important;pointer-events:none!important}html.ev-boot #evolute-auth::after{content:"";position:fixed;left:50%;top:58%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:#ff7a2f;animation:evbootspin .8s linear infinite}@keyframes evbootspin{to{transform:rotate(360deg)}}/*EVPA*/button:not(:disabled):active,[role=button]:active,.opt:active,a[href]:active,.nav-item:active,summary:active{scale:.97;filter:brightness(.9)}button,[role=button],a[href],.nav-item,.opt{-webkit-tap-highlight-color:transparent;touch-action:manipulation}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080b0d"><link rel="manifest" href="./manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="./praticantes-icon-192.png"><link rel="apple-touch-icon" href="./praticantes-icon-192.png"><meta name="application-name" content="Evolute Training"><meta name="apple-mobile-web-app-title" content="Evolute Training"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>Evolute Training 2.0</title>
 <style>
@@ -1955,23 +1955,92 @@ async function chxLoad(){
     if(r&&typeof r==="object"){CHX.off=false;CHX.data[c.id]={cfgs:r.cfgs||{},scores:Array.isArray(r.scores)?r.scores:[]};pushCm()}
   }catch(e){const m=String(e&&(e.code||e.message)||"");if(/PGRST202|Could not find the function|schema cache/i.test(m)){CHX.off=true;pushCm()}}}
 function chxLocal(c,fn){const D=CHX.data[c.id]=CHX.data[c.id]||{cfgs:{},scores:[]};fn(D);saveCom()}
-function chxRegister(c,d){
-  const ch=c.challenges.find(x=>x.id===String(d.ch)),D=CHX.data[c.id],cfg=D&&D.cfgs[String(d.ch)],day=String(d.day||""),today=ymdL(),to=m=>post(frames.cpage,{type:"cm-error",msg:m});
-  if(!ch||!cfg)return to("Este desafio ainda não está pronto. Atualize a página.");
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<ch.start||day>ch.end||day>today)return to("Esse dia está fora do desafio.");
-  if(chxOutR().includes(c.id+"|"+ch.id))return to("Você saiu deste desafio. Volte a participar para registrar.");
+function chxDo(c,d){
+  const ch=c.challenges.find(x=>x.id===String(d.ch)),D=CHX.data[c.id],cfg=D&&D.cfgs[String(d.ch)],day=String(d.day||""),today=ymdL(),no=m=>({ok:false,msg:m});
+  if(!ch||!cfg)return no("Este desafio ainda não está pronto. Atualize a página.");
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<ch.start||day>ch.end||day>today)return no("Esse dia está fora do desafio.");
+  if(chxOutR().includes(c.id+"|"+ch.id))return no("Você saiu deste desafio. Volte a participar para registrar.");
   const e=ChEngine.elegivel(cfg,day,chxD(),{start:ch.start});
-  if(!e.ok)return to(e.why||"O app não encontrou esse resultado nos seus dados.");
+  if(!e.ok)return no(e.why||"O app não encontrou esse resultado nos seus dados.");
   const me=PID();
   chxLocal(c,D=>{D.scores=D.scores.filter(r=>!(r.ch===ch.id&&r.u===me&&r.day===day));D.scores.push({ch:ch.id,u:me,day,v:e.v,ts:Date.now()})});
   qAdd({t:"chscore",id:c.id,ch:ch.id,day,v:e.v});
-  post(frames.cpage,{type:"cm-toast",msg:"Resultado registrado na comunidade."})}
+  return{ok:true,name:ch.name}}
+function chxRegister(c,d){const r=chxDo(c,d);try{post(frames.cpage,r.ok?{type:"cm-toast",msg:"Resultado registrado na comunidade."}:{type:"cm-error",msg:r.msg})}catch(e){}}
 function chxLeave(c,d){
   const key=c.id+"|"+String(d.ch),a=chxOutR().filter(x=>x!==key),me=PID();
   if(d.join){chxOutW(a);saveCom();return}
   a.push(key);chxOutW(a);
   chxLocal(c,D=>{D.scores=D.scores.filter(r=>!(r.ch===String(d.ch)&&r.u===me))});
   qAdd({t:"chdel",id:c.id,ch:String(d.ch)})}
+
+/* ---- Parabéns por meta batida (uma vez por evento) + botão para registrar na comunidade, se houver desafio combinando ---- */
+const CEL_K=()=>"evolute.u."+uid+".chx_cel";
+const CEL_DEF={
+  agua:{m:"agua.meta",t:"Meta de água batida",ms:["agua.meta","agua.ml"],ic:"M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"},
+  caminhada:{m:"caminhada.min",t:"Meta de caminhada batida",ms:["caminhada.min","extra.min"],ic:"M5 13l4 4L19 7"},
+  treino:{m:"treino.sessoes",t:"Treino concluído",ms:["treino.sessoes","treino.volume","treino.series","treino.reps","treino.duracao","carga.max","carga.geral"],ic:"M5 13l4 4L19 7"},
+  cardio:{m:"cardio.min",t:"Cardio registrado",ms:["cardio.min","extra.min"],ic:"M5 13l4 4L19 7"},
+  corrida:{m:"corrida.km",t:"Corrida registrada",ms:["corrida.km","corrida.min","corrida.n","corrida.pace"],ic:"M5 13l4 4L19 7"},
+  nutri:{m:"nutri.meta",t:"Meta de nutrição cumprida",ms:["nutri.meta"],ic:"M5 13l4 4L19 7"}};
+function celRead(){try{const o=JSON.parse(localStorage.getItem(CEL_K())||"null");return o&&typeof o==="object"&&o.seen?o:null}catch(e){return null}}
+function celWrite(o){try{const k=Object.keys(o.seen);if(k.length>200)k.sort().slice(0,k.length-200).forEach(x=>delete o.seen[x]);localStorage.setItem(CEL_K(),JSON.stringify(o))}catch(e){}}
+function celFound(){
+  const today=ymdL(),y=new Date();y.setDate(y.getDate()-1);const yest=ymdL(y),dd=chxD(),out=[];
+  const chk=(kind,day,extra)=>{const def=CEL_DEF[kind];let g=null;
+    try{if(kind==="caminhada"){const goal=+(dd.goals||{}).walk||30,w=(dd.saude||[]).find(x=>x&&x.id==="wk-"+day),mn=w?+w.min||0:0;g=mn>=goal?{v:mn}:null}
+      else{const e=ChEngine.elegivel({v:1,m:def.m,modo:"soma",vence:{t:"maior"}},day,dd,{start:day});g=e.ok?e:null}}catch(x){}
+    if(g)out.push({id:kind+"|"+day,kind,day,def,v:g.v})};
+  ["agua","caminhada","treino","cardio","corrida"].forEach(k=>chk(k,today));chk("nutri",yest);
+  return out}
+function celMsg(e){const v=e.v;
+  if(e.kind==="agua")return"Você chegou à meta de água de hoje.";
+  if(e.kind==="caminhada")return"Você cumpriu a meta de caminhada: "+Math.round(v)+" min.";
+  if(e.kind==="treino")return"Mais um treino feito. Constância é o que dá resultado.";
+  if(e.kind==="cardio")return"Cardio de hoje registrado: "+Math.round(v)+" min.";
+  if(e.kind==="corrida")return"Corrida de hoje registrada: "+String(Math.round(v*10)/10).replace(".",",")+" km.";
+  return"Você fechou o dia de ontem dentro da meta."}
+const celCache={t:0,ids:{}};
+async function celChallenges(e){
+  const res=[],now=Date.now();
+  for(const c of communities){if(!c||!isMem(c)||c._pending||!(c.challenges||[]).length)continue;
+    const cand=c.challenges.filter(ch=>ch.start<=e.day&&e.day<=ch.end);if(!cand.length)continue;
+    if(!CHX.data[c.id]||now-(celCache.ids[c.id]||0)>5*60*1000){try{const r=await cmRpc("ev_cm_ch_data",{p_id:c.id});if(r&&typeof r==="object"){CHX.off=false;CHX.data[c.id]={cfgs:r.cfgs||{},scores:Array.isArray(r.scores)?r.scores:[]};celCache.ids[c.id]=now}}catch(x){const m=String(x&&(x.code||x.message)||"");if(/PGRST202|Could not find the function|schema cache/i.test(m))CHX.off=true;continue}}
+    const D=CHX.data[c.id];if(!D)continue;const out=chxOutR(),me=PID();
+    for(const ch of cand){const cfg=D.cfgs[ch.id];if(!cfg||!e.def.ms.includes(cfg.m)||out.includes(c.id+"|"+ch.id))continue;
+      let el;try{el=ChEngine.elegivel(cfg,e.day,chxD(),{start:ch.start})}catch(x){continue}
+      if(!el.ok)continue;const r=D.scores.find(s=>s.ch===ch.id&&s.u===me&&s.day===e.day);if(r&&r.v===el.v)continue;
+      res.push({c,ch})}}
+  return res.slice(0,2)}
+let celQ=[],celBusy=false,celT=0;
+function celStyle(){if(document.getElementById("evcel-css"))return;const s=document.createElement("style");s.id="evcel-css";
+  s.textContent="#evcel{position:fixed;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:60;max-width:460px;margin:0 auto;padding:14px 14px 12px;border-radius:20px;background:rgba(18,22,27,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#f5f6f7;box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08);transform:translateY(24px);opacity:0;transition:transform .32s cubic-bezier(.2,.9,.25,1),opacity .2s ease-out;font:inherit}#evcel.on{transform:none;opacity:1}#evcel .h{display:flex;align-items:center;gap:12px}#evcel .ic{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,104,28,.18);display:grid;place-items:center}#evcel .ic svg{width:20px;height:20px;fill:none;stroke:#ff8a4d;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}#evcel b{display:block;font-size:15px}#evcel p{margin:2px 0 0;font-size:13px;line-height:1.35;color:#c3ccd5}#evcel .x{margin-left:auto;flex:none;width:44px;height:44px;margin:-8px -8px -8px auto;border:0;background:none;color:#98a4b0;font-size:22px;line-height:1}#evcel .a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#evcel .a button{min-height:44px;border:0;border-radius:22px;padding:0 16px;font:inherit;font-size:14px;font-weight:700;background:rgba(255,104,28,.16);color:#ff9a5c;transition:transform .1s ease-out}#evcel .a button:active,#evcel .x:active{transform:scale(.96)}#evcel .a button[disabled]{opacity:.6}@media(prefers-reduced-motion:reduce){#evcel{transition:opacity .15s;transform:none}}@media(prefers-reduced-transparency:reduce){#evcel{background:#12161b;backdrop-filter:none;-webkit-backdrop-filter:none}}";
+  document.head.appendChild(s)}
+function celClose(){clearTimeout(celT);const el=document.getElementById("evcel");if(!el){celBusy=false;return}el.classList.remove("on");setTimeout(()=>{el.remove();celBusy=false;celNext()},260)}
+function celShow(e,opts){
+  celStyle();celBusy=true;const old=document.getElementById("evcel");if(old)old.remove();
+  const el=document.createElement("div");el.id="evcel";el.setAttribute("role","status");el.setAttribute("aria-live","polite");
+  const nm=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  el.innerHTML='<div class="h"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+e.def.ic+'"/></svg></span><div><b>Parabéns! '+nm(e.def.t)+'</b><p>'+nm(celMsg(e))+'</p></div><button type="button" class="x" aria-label="Fechar">×</button></div>'+
+    (opts.length?'<div class="a">'+opts.map((o,i)=>'<button type="button" data-i="'+i+'">Registrar em '+nm(o.c.name)+'</button>').join("")+'</div>':"");
+  el.addEventListener("click",ev=>{if(ev.target.closest(".x")){celClose();return}
+    const b=ev.target.closest("[data-i]");if(!b||b.disabled)return;const o=opts[+b.dataset.i];b.disabled=true;
+    const r=chxDo(o.c,{ch:o.ch.id,day:e.day});b.textContent=r.ok?"Registrado em "+o.c.name+" ✓":r.msg;clearTimeout(celT);celT=setTimeout(celClose,r.ok?2600:5000)});
+  document.body.appendChild(el);requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add("on")));
+  clearTimeout(celT);celT=setTimeout(celClose,opts.length?20000:9000)}
+async function celNext(){
+  if(celBusy||!celQ.length||document.hidden)return;const e=celQ.shift();celBusy=true;
+  let opts=[];try{opts=await celChallenges(e)}catch(x){}celShow(e,opts)}
+function celCheck(){
+  try{if(!uid||document.hidden)return;const st=celRead(),f=celFound();
+    if(!st){const o={seen:{}};f.forEach(e=>{o.seen[e.id]=1});celWrite(o);return}      /* primeira vez: só memoriza o que já estava batido */
+    const fresh=f.filter(e=>!st.seen[e.id]);if(!fresh.length)return;
+    fresh.forEach(e=>{st.seen[e.id]=1});celWrite(st);celQ.push(...fresh);celNext()
+  }catch(e){console.warn("Parabéns: verificação falhou",e)}}
+function celSoon(){clearTimeout(celSoon.t);celSoon.t=setTimeout(celCheck,1500)}
+window.addEventListener("storage",e=>{if(e.key&&/\.(saude|saude_goals|saude_extra|plano|workoutHistory|runs|imp)$/.test(e.key))celSoon()});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)celSoon()});
+setTimeout(celCheck,6000);setInterval(celCheck,30000);window.evCel=celSoon;
 
 /* Perfil: cada app (Pro / Praticante) é um participante próprio, mesmo com a mesma conta. O servidor identifica "uuid" (Praticante) e "uuid~pro" (Pro). */
 const PID=()=>uid+(CM_APP==="pro"?"~pro":"");

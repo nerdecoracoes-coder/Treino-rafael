@@ -8,7 +8,7 @@ const mk=(over)=>{
     chUJ:(n,d)=>{const v=LS['evolute.u.U1.'+n];return v==null?d:JSON.parse(v)},evHistRead:()=>[],
     communities:[{id:'c1',members:[{uid:'U1'}],challenges:[{id:'h1-cfg',start:'2026-11-28',end:'2026-12-05'}]}],cmOpen:'c1',isMem:()=>true,CM_CLOUD:()=>({}),
     cmRpc:async(n,a)=>{RPC.push([n,a]);if(over&&over.rpcErr)throw over.rpcErr;return over&&over.data||{cfgs:{},scores:[]}},
-    qAdd:o=>Q.push(o),post:(f,m)=>POST.push(m),frames:{cpage:{}},saveCom(){},pushCm(){}},{});
+    window:{addEventListener(){}},document:{addEventListener(){},hidden:true},qAdd:o=>Q.push(o),post:(f,m)=>POST.push(m),frames:{cpage:{}},saveCom(){},pushCm(){}},{});
   const localStorage={getItem:k=>LS[k]==null?null:LS[k],setItem:(k,v)=>{LS[k]=String(v)}};
   const f=new Function(...Object.keys(env),'localStorage',src+';return{CHX,chxView,chxLoad,chxRegister,chxLeave,chxOutR}');
   return f(...Object.values(env),localStorage)};
