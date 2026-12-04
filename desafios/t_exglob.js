@@ -25,21 +25,22 @@ const mk=(key,n,ts)=>({key,data:{n,c:[1],c2:[],e:'Peito',t:'Composto',l:1,d:'',m
  r.sb.post=(f,m)=>{posted=m};r.sb.frames.ficha='F';r.sb.frames.biblioteca='B';r.t.exPush('B');
  T('biblioteca recebe pessoal + global (2)',posted.items.length===2&&posted.items.some(x=>x.glob===true&&x.key==='c:1700000001'));
  T('global não entra na lista pessoal',r.t.exLib().length===1);
- // 2) dev: publica só novos (ts>=since); antigos não
- r=run(true,[]);r.t.setLib([{key:'c:1700000001',base:null,data:{n:'Antigo',c:[0],c2:[],e:'x',t:'Composto',l:1,d:'',mp:'',ms:''},del:false,ts:1000}]);
+ // 2) dev: publica os que já existiam e os novos, uma vez só
+ r=run(true,[]);const dat=n=>({n,c:[0],c2:[],e:'x',t:'Composto',l:1,d:'',mp:'',ms:''});
+ r.t.setLib([{key:'c:1700000001',base:null,data:dat('Antigo 1'),del:false,ts:1000},{key:'c:1700000002',base:null,data:dat('Antigo 2'),del:false,ts:2000},{key:'c:1700000003',base:null,data:{},del:true,ts:3000},{key:'g:5',base:5,data:dat('Edição de catálogo'),del:false,ts:4000}]);
  await r.t.exGlobSync();
- T('dev: antigo não é publicado',!r.calls.some(c=>c[0]==='ev_ex_global_publish'));
- const since=+r.ls['u.exglobsince'];T('dev: marco "desde" gravado',since>0);
- r.t.setLib(r.t.exLib().concat([{key:'c:1900000002',base:null,data:{n:'Novo do dev',c:[0],c2:[],e:'x',t:'Composto',l:1,d:'',mp:'',ms:''},del:false,ts:since+10}]));
+ let pubs=r.calls.filter(c=>c[0]==='ev_ex_global_publish');
+ T('dev: os 2 antigos são publicados',pubs.length===2&&pubs.map(c=>c[1].p_key).join()==='c:1700000001,c:1700000002');
+ T('dev: edição de catálogo (g:) e excluído nunca publicado não vão',!pubs.some(c=>c[1].p_key==='g:5'||c[1].p_key==='c:1700000003'));
  await r.t.exGlobSync();
- const pubs=r.calls.filter(c=>c[0]==='ev_ex_global_publish');
- T('dev: novo é publicado 1x',pubs.length===1&&pubs[0][1].p_key==='c:1900000002'&&pubs[0][1].p_deleted===false);
+ T('dev: não republica igual',r.calls.filter(c=>c[0]==='ev_ex_global_publish').length===2);
+ r.t.setLib(r.t.exLib().concat([{key:'c:1900000002',base:null,data:dat('Novo do dev'),del:false,ts:9000}]));
  await r.t.exGlobSync();
- T('dev: não republica igual',r.calls.filter(c=>c[0]==='ev_ex_global_publish').length===1);
- r.t.setLib(r.t.exLib().map(x=>x.key==='c:1900000002'?{...x,del:true,data:{},ts:since+20}:x));
+ T('dev: novo é publicado',r.calls.filter(c=>c[0]==='ev_ex_global_publish').length===3);
+ r.t.setLib(r.t.exLib().map(x=>x.key==='c:1900000002'?{...x,del:true,data:{},ts:9500}:x));
  await r.t.exGlobSync();
  const p2=r.calls.filter(c=>c[0]==='ev_ex_global_publish');
- T('dev: exclusão é publicada',p2.length===2&&p2[1][1].p_deleted===true);
+ T('dev: exclusão é publicada',p2.length===4&&p2[3][1].p_deleted===true);
  // 3) SQL ausente: nada quebra
  r=run(false,null);r.sb.evRpc=async()=>{throw new Error('PGRST202')};await r.t.exGlobSync();T('sem SQL não quebra',true);
  // 4) incremental: since enviado
