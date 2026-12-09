@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="ev-build" content="7d86a9fb5ee8"><script>(function(){try{var me=(document.querySelector("meta[name=ev-build]")||{}).content;if(!me||!/^https?:$/.test(location.protocol))return;var last=0;
+<meta name="ev-build" content="b7859c0aa954"><script>(function(){try{var me=(document.querySelector("meta[name=ev-build]")||{}).content;if(!me||!/^https?:$/.test(location.protocol))return;var last=0;
 function onLogin(){return !!document.getElementById("evolute-auth")&&!(document.body&&document.body.classList.contains("evolute-authenticated"))}
 function banner(){if(document.getElementById("ev-upd")||!document.body)return;var b=document.createElement("button");b.id="ev-upd";b.type="button";b.textContent="Nova versão disponível. Toque para atualizar";b.style.cssText="position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;min-height:48px;border:0;border-radius:14px;background:#ff681c;color:#1a0b02;font:800 14px/1.2 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)";b.onclick=function(){location.reload()};document.body.appendChild(b)}
 function chk(){if(Date.now()-last<15000)return;last=Date.now();fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ev-build" content="([a-f0-9]+)"/);if(!m||m[1]===me)return;if(!onLogin()){banner();return}var k="evBuildReload";try{if(sessionStorage.getItem(k)===m[1])return;sessionStorage.setItem(k,m[1])}catch(e){}location.reload()}).catch(function(){})}
@@ -760,4 +760,4 @@ buttons.forEach(b=>b.addEventListener("click",()=>{stack=[];show(b.dataset.page)
 show("inicio");
 
 })();
-</script></body></html>
+</script><script>/* aviso: o Evolute Pro mudou de endereço */(function(){if(location.pathname.indexOf("/Treino-rafael/pro")!==0)return;function go(){if(document.getElementById("ev-moved")||!document.body)return;var a=document.createElement("a");a.id="ev-moved";a.href="https://nerdecoracoes-coder.github.io/evolute-pro/";a.target="_blank";a.rel="noopener";a.textContent="O Evolute Pro mudou de endereço. Toque aqui para abrir a versão nova.";a.style.cssText="position:fixed;left:0;right:0;top:0;z-index:2147483647;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:#ff681c;color:#fff;font:600 13px/1.35 system-ui,sans-serif;text-align:center;text-decoration:none;-webkit-tap-highlight-color:transparent";a.onpointerdown=function(){a.style.opacity=".85"};a.onpointerup=a.onpointercancel=function(){a.style.opacity="1"};document.body.appendChild(a)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})()</script></body></html>
