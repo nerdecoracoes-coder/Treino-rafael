@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<meta name="ev-build" content="048bc9aa18a3"><script>(function(){try{var me=(document.querySelector("meta[name=ev-build]")||{}).content;if(!me||!/^https?:$/.test(location.protocol))return;var last=0;
+<meta name="ev-build" content="7d86a9fb5ee8"><script>(function(){try{var me=(document.querySelector("meta[name=ev-build]")||{}).content;if(!me||!/^https?:$/.test(location.protocol))return;var last=0;
 function onLogin(){return !!document.getElementById("evolute-auth")&&!(document.body&&document.body.classList.contains("evolute-authenticated"))}
 function banner(){if(document.getElementById("ev-upd")||!document.body)return;var b=document.createElement("button");b.id="ev-upd";b.type="button";b.textContent="Nova versão disponível. Toque para atualizar";b.style.cssText="position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:2147483000;min-height:48px;border:0;border-radius:14px;background:#ff681c;color:#1a0b02;font:800 14px/1.2 system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.45)";b.onclick=function(){location.reload()};document.body.appendChild(b)}
 function chk(){if(Date.now()-last<15000)return;last=Date.now();fetch(location.pathname+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/name="ev-build" content="([a-f0-9]+)"/);if(!m||m[1]===me)return;if(!onLogin()){banner();return}var k="evBuildReload";try{if(sessionStorage.getItem(k)===m[1])return;sessionStorage.setItem(k,m[1])}catch(e){}location.reload()}).catch(function(){})}
-setTimeout(chk,2500);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})}catch(e){}})();
+document.addEventListener("DOMContentLoaded",function(){try{[].slice.call(document.querySelectorAll("#evolute-auth .auth-foot")).forEach(function(f){f.textContent+=" · v"+me.slice(0,6)})}catch(e){}});setTimeout(chk,2500);setInterval(function(){if(document.visibilityState==="visible")chk()},60000);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()})}catch(e){}})();
 try{if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("../sw.js").catch(function(){})}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
