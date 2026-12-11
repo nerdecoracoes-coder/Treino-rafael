@@ -41,3 +41,8 @@ Fotos do Wikimedia Commons (licença conferida arquivo a arquivo pela API do Com
 | EVT-FOOD-0038 Castanha-do-pará (crua) | EVT-FOOD-0038.jpg | רנדום | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [página](https://commons.wikimedia.org/wiki/File:Bertholletia_excelsa_seeds_closeup.jpg) |
 | EVT-FOOD-0039 Amendoim (torrado, sem sal) | EVT-FOOD-0039.jpg | Gogerr | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [página](https://commons.wikimedia.org/wiki/File:Dry_Roasted_Virginia_Peanuts.jpg) |
 | EVT-FOOD-0040 Chia (seca) | EVT-FOOD-0040.jpg | Fumikas Sagisavas | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | [página](https://commons.wikimedia.org/wiki/File:Mexican_chia_seeds_(1).jpg) |
+
+
+## Imagens geradas por IA
+
+As fotos de EVT-FOOD-0012, 0023, 0030 e 0041 a 0156 (exceto as listadas acima) foram geradas por IA para o Evolute Training, em 600 x 600 px, e são de uso próprio do app (licença "Imagem própria"). Não exigem atribuição.
